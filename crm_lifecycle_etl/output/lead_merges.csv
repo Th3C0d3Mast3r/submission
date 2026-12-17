@@ -1,0 +1,11 @@
+master_lead_id,merged_lead_id,match_key,detail
+L0097,L9000,liam.muller@orbit-logistics-34.example.com,"same email; kept L0097 (created 2026-01-23, earliest)"
+L0134,L9001,hana.patel@bright-works-57.example.com,"same email; kept L0134 (created 2025-08-16, earliest)"
+L0189,L9002,isha.singh@pioneer-labs-57.example.com,"same email; kept L0189 (created 2026-10-22, earliest)"
+L0064,L9003,dev.silva@summit-works-27.example.com,"same email; kept L0064 (created 2025-09-26, earliest)"
+L0027,L9004,lucas.nguyen@nova-works-38.example.com,"same email; kept L0027 (created 2026-09-01, earliest)"
+L0084,L9005,noah.lee@zen-foods-47.example.com,"same email; kept L0084 (created 2026-01-10, earliest)"
+L0133,L9006,rohan.brown@cedar-studio-72.example.com,"same email; kept L0133 (created 2025-09-21, earliest)"
+L0150,L9007,sofia.patel@zen-foods-85.example.com,"same email; kept L0150 (created 2026-08-25, earliest)"
+L0050,L9008,ethan.muller@zen-labs-41.example.com,"same email; kept L0050 (created 2026-06-20, earliest)"
+L0211,L9009,dev.roy@nova-foods-46.example.com,"same email; kept L0211 (created 2026-09-16, earliest)"

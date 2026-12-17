@@ -1,0 +1,60 @@
+{
+  "as_of_date": "2026-11-16",
+  "extract_date": "2026-11-16",
+  "leads_by_stage": {
+    "Customer - Active": 15,
+    "Customer - At Risk": 7,
+    "Customer - Onboarding": 16,
+    "Customer - Renewal Due": 9,
+    "Disqualified": 11,
+    "Dormant": 10,
+    "Former Customer": 15,
+    "Lost": 7,
+    "MQL": 30,
+    "New Lead": 2,
+    "Opportunity": 23,
+    "SQL": 26,
+    "Subscriber": 69
+  },
+  "leads_by_team": {
+    "Account Management": 15,
+    "Customer Success (Onboarding)": 16,
+    "Enterprise Sales": 15,
+    "Inside Sales": 66,
+    "Marketing Nurture": 82,
+    "Reactivation": 15,
+    "Renewals": 9,
+    "Service": 7,
+    "Win-back": 15
+  },
+  "rejects_by_reason": {
+    "activities.csv/duplicate_row": 6,
+    "activities.csv/future_date": 4,
+    "activities.csv/orphan_lead_id": 6,
+    "activities.csv/parent_lead_rejected": 5,
+    "leads.csv/no_contact_details": 9,
+    "orders.csv/orphan_lead_id": 2,
+    "tickets.csv/orphan_lead_id": 1
+  },
+  "row_counts": {
+    "classified/leads": 240,
+    "clean/activities.csv": 942,
+    "clean/leads.csv": 240,
+    "clean/opportunities.csv": 99,
+    "clean/orders.csv": 66,
+    "clean/tickets.csv": 81,
+    "extracted/activities.csv": 963,
+    "extracted/leads.csv": 259,
+    "extracted/opportunities.csv": 99,
+    "extracted/orders.csv": 68,
+    "extracted/tickets.csv": 82,
+    "loaded/lead_lifecycle_snapshot": 240,
+    "merged/leads.csv": 10,
+    "rejected/activities.csv": 21,
+    "rejected/leads.csv": 9,
+    "rejected/opportunities.csv": 0,
+    "rejected/orders.csv": 2,
+    "rejected/tickets.csv": 1
+  },
+  "rule_version": "2026-11-v1"
+}

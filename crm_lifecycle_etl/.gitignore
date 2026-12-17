@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Warehouse is rebuilt by every run (python -m crm_etl run --as-of 2026-11-16)
+warehouse/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# output/ is committed on purpose: it is the sample result of the 2026-11-16 run.

@@ -1,0 +1,14 @@
+[project]
+name = "crm-lifecycle-etl"
+version = "1.0.0"
+description = "Nightly ETL that cleans CRM extracts, classifies each lead's lifecycle stage and routes it to a team"
+requires-python = ">=3.11"   # tomllib
+dependencies = []            # standard library only (csv, sqlite3, tomllib, decimal)
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q"

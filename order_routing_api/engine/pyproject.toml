@@ -1,0 +1,13 @@
+[project]
+name = "routing-engine"
+version = "0.1.0"
+description = "Routing rules, scoring and CSV validation for the Order Routing API"
+requires-python = ">=3.10"
+dependencies = []          # standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

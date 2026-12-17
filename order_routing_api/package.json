@@ -1,0 +1,21 @@
+{
+  "name": "order-routing-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Routes delivery orders to a driver and a truck. Node (Fastify) API over a Python routing engine.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\"",
+    "test:engine": "python -m pytest engine -q",
+    "test:all": "npm run test:engine && npm test",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.js",
+    "reset": "node scripts/reset.js"
+  },
+  "dependencies": {
+    "fastify": "^5.12.9"
+  }
+}

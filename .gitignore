@@ -1,0 +1,6 @@
+# Editor/tool runtime files, not part of the submission
+.github/modernize/
+
+# Python caches (each project also has its own .gitignore)
+__pycache__/
+.pytest_cache/

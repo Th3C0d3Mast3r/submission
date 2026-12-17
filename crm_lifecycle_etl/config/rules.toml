@@ -1,0 +1,101 @@
+# Lifecycle and routing rules.
+#
+# Business rules live here, not in code, so a change such as "SQL threshold moves from 60 to 70"
+# is a reviewed config change with a new `version`. Every snapshot row stores the version that
+# produced it, so history is never rewritten: past days keep the stage they had under the old rule.
+
+version = "2026-11-v1"
+
+[score]
+# Points per activity, decayed by age: points * 0.5 ** (age_days / half_life_days).
+# Activities older than lookback_days count for nothing. The total is capped at `cap`.
+# 60-day half-life: B2B cycles run for months, so last month's demo request still matters a lot.
+# Calibrated on the 2026-11-16 extract: ~10% of open prospects reach 60 (SQL), ~30% reach 25 (MQL).
+half_life_days = 60
+lookback_days = 365
+cap = 100
+
+[score.points]
+demo_request = 30   # explicit buying intent
+meeting      = 20   # two-way conversation with sales
+form_submit  = 12   # gave us details on purpose (content, pricing, contact form)
+call         = 8    # spoke to us, but calls are often outbound and unanswered
+web_visit    = 3    # interest, but cheap and anonymous-ish
+email_open   = 1    # weakest signal (opens are inflated by mail privacy tools)
+
+[thresholds]
+sql_score               = 60      # score at or above this = sales-ready
+mql_score               = 25      # score at or above this = marketing-qualified
+new_lead_days           = 7       # a lead created this recently is "new inbound" (speed to lead)
+enterprise_company_size = 500     # employees; at or above -> Enterprise Sales
+enterprise_deal_amount  = 50000   # open deal at or above -> Enterprise Sales, whatever the size
+renewal_window_days     = 90      # contract ends within this many days -> Renewals
+onboarding_days         = 90      # first order within this many days -> Onboarding
+dormant_after_days      = 90      # no activity for this long -> Dormant
+lost_cooloff_days       = 90      # lost/disqualified less than this long ago -> leave alone (nurture)
+high_value_customer     = 100000  # lifetime value at or above -> higher priority in Account Management
+
+# Evaluation order: the first stage whose entry condition matches wins. See docs/lifecycle_design.md.
+[lifecycle]
+precedence = [
+  "service_escalation",
+  "renewal_due",
+  "lapsed_customer",
+  "onboarding",
+  "active_customer",
+  "open_opportunity",
+  "disqualified",
+  "lost",
+  "sales_qualified",
+  "new_inbound",
+  "dormant",
+  "marketing_qualified",
+  "subscriber",
+]
+
+# Display name and owning team for each stage.
+[stages.service_escalation]
+name = "Customer - At Risk"
+team = "Service"
+[stages.renewal_due]
+name = "Customer - Renewal Due"
+team = "Renewals"
+[stages.lapsed_customer]
+name = "Former Customer"
+team = "Win-back"
+[stages.onboarding]
+name = "Customer - Onboarding"
+team = "Customer Success (Onboarding)"
+[stages.active_customer]
+name = "Customer - Active"
+team = "Account Management"
+[stages.open_opportunity]
+name = "Opportunity"
+team = "by_size"          # Enterprise Sales or Inside Sales (see thresholds)
+[stages.disqualified]
+name = "Disqualified"
+team = "Marketing Nurture"
+[stages.lost]
+name = "Lost"
+team = "by_cooloff"       # Marketing Nurture during cool-off, then Reactivation
+[stages.sales_qualified]
+name = "SQL"
+team = "by_size"
+[stages.new_inbound]
+name = "New Lead"
+team = "Inside Sales"
+[stages.dormant]
+name = "Dormant"
+team = "Reactivation"
+[stages.marketing_qualified]
+name = "MQL"
+team = "Inside Sales"
+[stages.subscriber]
+name = "Subscriber"
+team = "Marketing Nurture"
+
+[quality]
+# Bad-run detection: the run stops (nothing is loaded) if any of these is breached.
+max_reject_rate          = 0.20   # share of rows rejected in any one file
+min_leads                = 1
+max_lead_drop_vs_last_run = 0.50  # clean leads fell by more than half since the last good run
